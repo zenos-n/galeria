@@ -3,7 +3,7 @@
 } }:
 let
   mediaGtk = pkgs.gtk4.overrideAttrs (old: {
-    patches = (old.patches or []) ++ [ ./gtk-media-hdr.patch ];
+    patches = (old.patches or []) ++ [ (if pkgs.lib.versionAtLeast pkgs.gtk4.version "4.24" then ./gtk-media-hdr-4.24.patch else ./gtk-media-hdr.patch) ];
   });
 in pkgs.stdenv.mkDerivation {
   pname = "galeria";
